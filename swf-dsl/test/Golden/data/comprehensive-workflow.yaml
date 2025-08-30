@@ -18,13 +18,16 @@ use:
 
 do:
   - fetch-user:
-      call:
-        http:
-          method: GET
-          endpoint: https://api.example.com/users/123
+      call: http
+      with:
+        method: GET
+        endpoint: https://api.example.com/users/123
+        authentication:
+          use: basic-auth
 
   - set-status:
       set:
         value: "active"
 
-timeout: PT5M
+timeout:
+  after: PT5M

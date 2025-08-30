@@ -7,10 +7,10 @@ document:
 
 do:
   - greet-user:
-      call:
-        http:
-          method: GET
-          endpoint: https://api.example.com/greet
-          headers:
-            content-type: application/json
+      call: http
+      with:
+        method: GET
+        endpoint: https://api.example.com/greet
+        headers:
+          content-type: application/json
       then: end

@@ -1,1 +1,49 @@
-Parse error: AesonException "Error in $.do[0]: empty"
+{
+  "do": [
+    {
+      "fetch-user": {
+        "call": "http",
+        "with": {
+          "authentication": {
+            "use": "basic-auth"
+          },
+          "endpoint": "https://api.example.com/users/123",
+          "method": "GET"
+        }
+      }
+    },
+    {
+      "set-status": {
+        "set": {
+          "value": "active"
+        }
+      }
+    }
+  ],
+  "document": {
+    "dsl": "1.0.0-beta1",
+    "name": "comprehensive-workflow",
+    "namespace": "com.example",
+    "summary": "A comprehensive example demonstrating all Serverless Workflow features",
+    "title": "Comprehensive Workflow Example",
+    "version": "1.0.0"
+  },
+  "timeout": {
+    "after": "PT5M"
+  },
+  "use": {
+    "authentications": {
+      "basic-auth": {
+        "basic": {
+          "password": "secret456",
+          "username": "user123"
+        }
+      },
+      "bearer-auth": {
+        "bearer": {
+          "token": "my-bearer-token"
+        }
+      }
+    }
+  }
+}

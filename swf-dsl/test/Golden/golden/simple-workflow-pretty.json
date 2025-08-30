@@ -1,1 +1,24 @@
-Parse error: AesonException "Error in $.do[0]: empty"
+{
+  "do": [
+    {
+      "greet-user": {
+        "call": "http",
+        "then": "end",
+        "with": {
+          "endpoint": "https://api.example.com/greet",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "method": "GET"
+        }
+      }
+    }
+  ],
+  "document": {
+    "dsl": "1.0.0-beta1",
+    "name": "simple-workflow",
+    "namespace": "com.example",
+    "title": "Simple HTTP Call Workflow",
+    "version": "1.0.0"
+  }
+}
