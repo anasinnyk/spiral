@@ -1,0 +1,30 @@
+document:
+  dsl: 1.0.0-beta1
+  namespace: com.example
+  name: comprehensive-workflow
+  version: 1.0.0
+  title: "Comprehensive Workflow Example"
+  summary: "A comprehensive example demonstrating all Serverless Workflow features"
+
+use:
+  authentications:
+    basic-auth:
+      basic:
+        username: user123
+        password: secret456
+    bearer-auth:
+      bearer:
+        token: my-bearer-token
+
+do:
+  - fetch-user:
+      call:
+        http:
+          method: GET
+          endpoint: https://api.example.com/users/123
+
+  - set-status:
+      set:
+        value: "active"
+
+timeout: PT5M

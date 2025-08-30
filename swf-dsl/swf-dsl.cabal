@@ -17,7 +17,9 @@ build-type:     Simple
 extra-source-files:
     README.md
     CHANGELOG.md
+    test/Golden/data/comprehensive-workflow.yaml
     test/Golden/data/sample.yaml
+    test/Golden/data/simple-workflow.yaml
 
 source-repository head
   type: git
@@ -73,7 +75,7 @@ test-suite spec
   type: exitcode-stdio-1.0
   main-is: Spec.hs
   other-modules:
-      Paths_swf_dsl
+      Golden
   hs-source-dirs:
       test
   default-extensions:
@@ -89,8 +91,9 @@ test-suite spec
   ghc-options: -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates -threaded -rtsopts -with-rtsopts=-N
   build-depends:
       aeson
+    , aeson-pretty
     , base >=4.21 && <5
-    , bytestring ==0.12.*
+    , bytestring
     , containers ==0.7.*
     , directory
     , filepath

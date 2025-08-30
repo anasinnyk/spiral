@@ -67,6 +67,8 @@ tests:
   spec:
     main:                Spec.hs
     source-dirs:         test
+    other-modules:
+      - Golden
     ghc-options:         -threaded -rtsopts -with-rtsopts=-N
     dependencies:
       - swf-dsl
@@ -74,7 +76,9 @@ tests:
       - tasty-hspec ^>=1.2
       - tasty-golden ^>=2.3
       - aeson
+      - aeson-pretty
       - yaml
       - text
       - directory
       - filepath
+      - bytestring

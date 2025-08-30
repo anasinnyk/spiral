@@ -1,0 +1,16 @@
+document:
+  dsl: 1.0.0-beta1
+  namespace: com.example
+  name: simple-workflow
+  version: 1.0.0
+  title: "Simple HTTP Call Workflow"
+
+do:
+  - greet-user:
+      call:
+        http:
+          method: GET
+          endpoint: https://api.example.com/greet
+          headers:
+            content-type: application/json
+      then: end
