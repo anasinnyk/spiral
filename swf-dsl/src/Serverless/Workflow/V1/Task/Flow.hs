@@ -2,6 +2,7 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DuplicateRecordFields #-}
+{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE StrictData #-}
@@ -61,9 +62,12 @@ data RunCfg = RunCfg
   , script    :: Maybe Script
   , shell     :: Maybe Shell
   } deriving (Show, Eq, Generic)
-$(deriveJSON defaultOptions{omitNothingFields=True, fieldLabelModifier=\case
-  "return_" -> "return"
-  x         -> x} ''RunCfg)
+$(deriveJSON defaultOptions
+  { omitNothingFields = True
+  , fieldLabelModifier = \case
+      "return_" -> "return"
+      x         -> x
+  } ''RunCfg)
 
 data SetCfg = SetCfg
   { value :: Value

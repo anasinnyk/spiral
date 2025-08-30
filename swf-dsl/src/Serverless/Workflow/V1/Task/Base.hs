@@ -2,6 +2,7 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DuplicateRecordFields #-}
+{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE StrictData #-}
@@ -17,15 +18,6 @@ import Serverless.Workflow.V1.Document
 import Serverless.Workflow.V1.Expr
 import Serverless.Workflow.V1.Time
 
-opts :: Options
-opts = defaultOptions
-  { omitNothingFields = True
-  , fieldLabelModifier = \case
-      "if_"   -> "if"
-      "then_" -> "then"
-      x       -> x
-  }
-
 data TaskBase = TaskBase
   { if_      :: Maybe RuntimeExpression
   , input    :: Maybe Input
@@ -36,4 +28,10 @@ data TaskBase = TaskBase
   , metadata :: Maybe (Map Text Value)
   } deriving (Show, Eq, Generic)
 
-$(deriveJSON opts ''TaskBase)
+$(deriveJSON defaultOptions
+  { omitNothingFields = True
+  , fieldLabelModifier = \case
+      "if_"   -> "if"
+      "then_" -> "then"
+      x       -> x
+  } ''TaskBase)

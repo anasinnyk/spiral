@@ -2,6 +2,7 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DuplicateRecordFields #-}
+{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE StrictData #-}
@@ -24,9 +25,9 @@ data Workflow = Workflow
   , timeout  :: Maybe Timeout
   } deriving (Show, Eq, Generic)
 
-opts :: Options
-opts = defaultOptions{omitNothingFields=True, fieldLabelModifier=\case
-  "do_" -> "do"
-  x     -> x}
-
-$(deriveJSON opts ''Workflow)
+$(deriveJSON defaultOptions
+  { omitNothingFields = True
+  , fieldLabelModifier = \case
+      "do_" -> "do"
+      x     -> x
+  } ''Workflow)

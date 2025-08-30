@@ -2,6 +2,7 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DuplicateRecordFields #-}
+{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE StrictData #-}
@@ -20,10 +21,7 @@ data ErrorDef = ErrorDef
   , detail    :: Maybe Text
   } deriving (Show, Eq, Generic)
 
-opts :: Options
-opts = defaultOptions{omitNothingFields=True, fieldLabelModifier = \case
+$(deriveJSON defaultOptions{omitNothingFields=True, fieldLabelModifier = \case
   "type_"     -> "type"
   "instance_" -> "instance"
-  x           -> x }
-
-$(deriveJSON opts ''ErrorDef)
+  x           -> x } ''ErrorDef)

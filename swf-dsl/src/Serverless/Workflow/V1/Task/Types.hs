@@ -7,6 +7,7 @@
 {-# LANGUAGE StrictData #-}
 module Serverless.Workflow.V1.Task.Types where
 
+import Control.Applicative (asum)
 import Data.Aeson
 import Data.Aeson.Types (Parser)
 import Data.Map.Strict (Map)
@@ -89,7 +90,7 @@ instance ToJSON Task where
     TaskWait   b w   -> merge (toJSON b) (object ["wait"   .= w])
     where
       merge (Object a) (Object b) = Object (a <> b)
-      merge _ _ = error "invalid task merge"
+      merge _ _ = Prelude.error "invalid task merge"
 
 instance FromJSON Task where
   parseJSON = withObject "Task" $ \o -> do

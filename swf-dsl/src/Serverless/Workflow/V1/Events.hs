@@ -2,11 +2,13 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DuplicateRecordFields #-}
+{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE StrictData #-}
 module Serverless.Workflow.V1.Events where
 
+import Control.Applicative ((<|>))
 import Data.Aeson
 import Data.Aeson.TH
 import Data.Text (Text)
@@ -19,13 +21,13 @@ data EventProperties = EventProperties
   , data_   :: Maybe Value
   } deriving (Show, Eq, Generic)
 
-opts :: Options
-opts = defaultOptions{omitNothingFields=True, fieldLabelModifier=\case
-  "type_" -> "type"
-  "data_" -> "data"
-  x       -> x}
-
-$(deriveJSON opts ''EventProperties)
+$(deriveJSON defaultOptions
+  { omitNothingFields = True
+  , fieldLabelModifier = \case
+      "type_" -> "type"
+      "data_" -> "data"
+      x       -> x
+  } ''EventProperties)
 
 data EventConsumptionStrategy
   = ConsumeAll  { all  :: [EventProperties] }

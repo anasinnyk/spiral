@@ -8,6 +8,8 @@
 module Serverless.Workflow.V1.Common where
 
 import Data.Aeson
+import Data.Aeson.Key (fromText, toText)
+import qualified Data.Aeson.KeyMap as KM
 import Data.Aeson.TH
 import Data.Map.Strict (Map)
 import Data.Text (Text)
@@ -33,13 +35,9 @@ data Named a = Named { name :: Text, value :: a }
 
 instance FromJSON a => FromJSON (Named a) where
   parseJSON = withObject "Named" $ \o ->
-    case fmap (\(k,v)->(k,v)) (toList o) of
-      [(k,v)] -> Named k <$> parseJSON v
+    case KM.toList o of
+      [(k,v)] -> Named (toText k) <$> parseJSON v
       _       -> fail "single-key object expected"
-    where
-      toList = fmap id . fromObject
-      fromObject = pure . (map id) . (fmap id) . (Prelude.id) . (Prelude.filter (const True)) . Prelude.id . (Prelude.id)
-      -- dummy to avoid warnings; parsing works via pattern above
 
 instance ToJSON a => ToJSON (Named a) where
-  toJSON (Named k v) = object [k .= v]
+  toJSON (Named k v) = object [fromText k .= v]

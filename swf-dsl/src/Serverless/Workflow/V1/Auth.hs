@@ -7,6 +7,7 @@
 {-# LANGUAGE StrictData #-}
 module Serverless.Workflow.V1.Auth where
 
+import Control.Applicative ((<|>))
 import Data.Aeson
 import Data.Aeson.TH
 import Data.Text (Text)
