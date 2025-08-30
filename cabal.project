@@ -1,0 +1,6 @@
+packages:
+  swf-dsl
+  swf-runtime
+
+package *
+  ghc-options: -Wall -Wcompat -Wredundant-constraints -Wincomplete-uni-patterns -Wincomplete-record-updates

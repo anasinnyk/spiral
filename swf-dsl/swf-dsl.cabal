@@ -1,0 +1,105 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.37.0.
+--
+-- see: https://github.com/sol/hpack
+
+name:           swf-dsl
+version:        0.1.0.0
+synopsis:       Serverless Workflow DSL 1.0.0 types & serde
+category:       Workflow
+homepage:       https://github.com/MacPaw/serverless-workflow#readme
+bug-reports:    https://github.com/MacPaw/serverless-workflow/issues
+author:         Andrii Nasinnyk
+maintainer:     anasinnyk@macpaw.com
+license:        MIT
+build-type:     Simple
+extra-source-files:
+    README.md
+    CHANGELOG.md
+    test/Golden/data/sample.yaml
+
+source-repository head
+  type: git
+  location: https://github.com/MacPaw/serverless-workflow
+
+library
+  exposed-modules:
+      Serverless.Workflow
+      Serverless.Workflow.V1.Core
+  other-modules:
+      Serverless.Workflow.V1.Serde
+      Serverless.Workflow.V1.Document
+      Serverless.Workflow.V1.Use
+      Serverless.Workflow.V1.Endpoint
+      Serverless.Workflow.V1.Auth
+      Serverless.Workflow.V1.Errors
+      Serverless.Workflow.V1.Events
+      Serverless.Workflow.V1.Time
+      Serverless.Workflow.V1.Expr
+      Serverless.Workflow.V1.Common
+      Serverless.Workflow.V1.Task.Base
+      Serverless.Workflow.V1.Task.Call
+      Serverless.Workflow.V1.Task.Control
+      Serverless.Workflow.V1.Task.Flow
+      Serverless.Workflow.V1.Task.Types
+      Serverless.Workflow.V1.Workflow
+      Serverless.Workflow.Types
+  hs-source-dirs:
+      src
+  default-extensions:
+      DeriveAnyClass
+      DeriveGeneric
+      DerivingStrategies
+      DuplicateRecordFields
+      OverloadedStrings
+      RecordWildCards
+      StrictData
+      LambdaCase
+      TemplateHaskell
+  ghc-options: -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates
+  build-depends:
+      aeson ==2.2.*
+    , base >=4.21 && <5
+    , bytestring ==0.12.*
+    , containers ==0.7.*
+    , text ==2.1.*
+    , unordered-containers ==0.2.*
+    , vector ==0.13.*
+    , yaml ==0.11.*
+  default-language: Haskell2010
+
+test-suite spec
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      Paths_swf_dsl
+  hs-source-dirs:
+      test
+  default-extensions:
+      DeriveAnyClass
+      DeriveGeneric
+      DerivingStrategies
+      DuplicateRecordFields
+      OverloadedStrings
+      RecordWildCards
+      StrictData
+      LambdaCase
+      TemplateHaskell
+  ghc-options: -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      aeson
+    , base >=4.21 && <5
+    , bytestring ==0.12.*
+    , containers ==0.7.*
+    , directory
+    , filepath
+    , swf-dsl
+    , tasty ==1.5.*
+    , tasty-golden ==2.3.*
+    , tasty-hspec ==1.2.*
+    , text
+    , unordered-containers ==0.2.*
+    , vector ==0.13.*
+    , yaml
+  default-language: Haskell2010

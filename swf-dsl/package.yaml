@@ -1,0 +1,80 @@
+name:                swf-dsl
+version:             0.1.0.0
+github:              "MacPaw/serverless-workflow"
+license:             MIT
+author:              "Andrii Nasinnyk"
+maintainer:          "anasinnyk@macpaw.com"
+synopsis:            Serverless Workflow DSL 1.0.0 types & serde
+category:            Workflow
+
+extra-source-files:
+  - README.md
+  - CHANGELOG.md
+  - test/Golden/**/*.yaml
+
+ghc-options:
+  - -Wall
+  - -Wcompat
+  - -Wincomplete-uni-patterns
+  - -Wincomplete-record-updates
+
+default-extensions:
+  - DeriveAnyClass
+  - DeriveGeneric
+  - DerivingStrategies
+  - DuplicateRecordFields
+  - OverloadedStrings
+  - RecordWildCards
+  - StrictData
+  - LambdaCase
+  - TemplateHaskell
+
+dependencies:
+  - base >= 4.21 && < 5
+  - aeson ^>= 2.2
+  - text ^>= 2.1
+  - containers ^>= 0.7
+  - unordered-containers ^>= 0.2
+  - vector ^>= 0.13
+  - bytestring ^>= 0.12
+  - yaml ^>= 0.11
+
+library:
+  source-dirs: src
+  exposed-modules:
+    - Serverless.Workflow
+    - Serverless.Workflow.V1.Core
+  other-modules:
+    - Serverless.Workflow.V1.Serde
+    - Serverless.Workflow.V1.Document
+    - Serverless.Workflow.V1.Use
+    - Serverless.Workflow.V1.Endpoint
+    - Serverless.Workflow.V1.Auth
+    - Serverless.Workflow.V1.Errors
+    - Serverless.Workflow.V1.Events
+    - Serverless.Workflow.V1.Time
+    - Serverless.Workflow.V1.Expr
+    - Serverless.Workflow.V1.Common
+    - Serverless.Workflow.V1.Task.Base
+    - Serverless.Workflow.V1.Task.Call
+    - Serverless.Workflow.V1.Task.Control
+    - Serverless.Workflow.V1.Task.Flow
+    - Serverless.Workflow.V1.Task.Types
+    - Serverless.Workflow.V1.Workflow
+    - Serverless.Workflow.Types
+
+tests:
+  spec:
+    main:                Spec.hs
+    source-dirs:         test
+    ghc-options:         -threaded -rtsopts -with-rtsopts=-N
+    dependencies:
+      - swf-dsl
+      - tasty ^>=1.5
+      - tasty-hspec ^>=1.2
+      - tasty-golden ^>=2.3
+      - aeson
+      - yaml
+      - text
+      - directory
+      - filepath
