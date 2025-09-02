@@ -2,28 +2,30 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE StrictData #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
+{-# LANGUAGE OverloadedStrings #-}
+{-# LANGUAGE StrictData #-}
+{-# LANGUAGE TemplateHaskell #-}
+
 module Serverless.Workflow.V1.Time where
 
+import Data.Aeson (FromJSON, ToJSON)
 import Data.Aeson.TH
-import Data.Aeson (ToJSON, FromJSON)
 import Data.Text (Text)
 import GHC.Generics (Generic)
 
-newtype Duration = Duration { unDuration :: Text }
+newtype Duration = Duration {unDuration :: Text}
   deriving stock (Show, Eq, Ord, Generic)
   deriving newtype (ToJSON, FromJSON)
 
-data Timeout = Timeout { after :: Duration }
+newtype Timeout = Timeout {after :: Duration}
   deriving (Show, Eq, Generic)
-$(deriveJSON defaultOptions{omitNothingFields=True} ''Timeout)
+$(deriveJSON defaultOptions{omitNothingFields = True} ''Timeout)
 
 data Schedule = Schedule
   { every :: Maybe Duration
-  , cron  :: Maybe Text
+  , cron :: Maybe Text
   , after :: Maybe Duration
-  } deriving (Show, Eq, Generic)
-$(deriveJSON defaultOptions{omitNothingFields=True} ''Schedule)
+  }
+  deriving (Show, Eq, Generic)
+$(deriveJSON defaultOptions{omitNothingFields = True} ''Schedule)
